@@ -21,7 +21,7 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
           <Shield className="h-5 w-5 text-primary" />
         </div>
         <div>
-          <h1 className="text-sm font-bold text-foreground tracking-tight">MUSKETEER</h1>
+          <h1 className="text-sm font-bold text-foreground tracking-tight">SHIELDPAY</h1>
           <p className="text-[10px] text-muted-foreground tracking-widest uppercase">Verified AI Wallet</p>
         </div>
       </div>
