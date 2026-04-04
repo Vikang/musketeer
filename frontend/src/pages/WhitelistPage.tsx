@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Plus, ShieldAlert, ShieldCheck, UtensilsCrossed, ShoppingCart, Cloud, Tv, Car, Heart } from "lucide-react"
+import { Plus, ShieldAlert, ShieldCheck, UtensilsCrossed, ShoppingCart, Cloud, Tv, Car, Heart, AlertTriangle, TrendingDown } from "lucide-react"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -98,6 +98,35 @@ export function WhitelistPage() {
                 </p>
               </div>
             ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Zero-Trust Theme Hardening Alerts */}
+      <Card className="border-amber-500/20 bg-amber-500/5">
+        <CardContent className="p-5">
+          <div className="flex items-start gap-3 mb-3">
+            <AlertTriangle className="h-5 w-5 text-amber-400 mt-0.5" />
+            <div>
+              <h3 className="font-semibold text-amber-400 text-sm">Zero-Trust Auto-Hardening Active</h3>
+              <p className="text-xs text-muted-foreground mt-0.5">Spend limits are dynamically adjusted based on real-time Cloudflare Radar threat intelligence</p>
+            </div>
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between rounded-md bg-background/50 px-3 py-2 text-xs">
+              <div className="flex items-center gap-2">
+                <TrendingDown className="h-3 w-3 text-amber-400" />
+                <span><span className="font-medium text-foreground">Food Delivery</span> — Global spoofing attack detected on delivery platforms</span>
+              </div>
+              <span className="text-amber-400 font-medium">Limit reduced: $200 → $120</span>
+            </div>
+            <div className="flex items-center justify-between rounded-md bg-background/50 px-3 py-2 text-xs">
+              <div className="flex items-center gap-2">
+                <TrendingDown className="h-3 w-3 text-red-400" />
+                <span><span className="font-medium text-foreground">Online Shopping</span> — E-commerce sector under heavy phishing campaign</span>
+              </div>
+              <span className="text-red-400 font-medium">Limit reduced: $500 → $250</span>
+            </div>
           </div>
         </CardContent>
       </Card>

@@ -1,4 +1,4 @@
-import { Shield, LayoutDashboard, Wallet, ListChecks, ScrollText } from "lucide-react"
+import { Shield, LayoutDashboard, Wallet, ListChecks, ScrollText, Globe, ShieldAlert, DollarSign, Search, Bell } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface SidebarProps {
@@ -10,7 +10,12 @@ const navItems = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "wallet", label: "Wallet", icon: Wallet },
   { id: "whitelist", label: "Whitelist", icon: ListChecks },
+  { id: "threat-map", label: "Threat Storm", icon: Globe },
+  { id: "active-defense", label: "Active Defense", icon: ShieldAlert },
+  { id: "roi", label: "ROI Modeler", icon: DollarSign },
   { id: "logs", label: "Security Logs", icon: ScrollText },
+  { id: "forensics", label: "URL Forensics", icon: Search },
+  { id: "notifications", label: "Notifications", icon: Bell },
 ]
 
 export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
