@@ -125,7 +125,7 @@ export function Overview() {
                 <Tooltip
                   contentStyle={{ background: "oklch(0.16 0.005 270)", border: "1px solid oklch(0.25 0 0)", borderRadius: "8px", fontSize: "12px" }}
                   labelStyle={{ color: "oklch(0.9 0 0)" }}
-                  formatter={(value: number) => [`$${value}`, undefined]}
+                  formatter={(value: unknown) => [`$${value}`, undefined]}
                 />
                 <Legend />
                 <Area type="monotone" dataKey="amount" name="Approved Spend" stroke="oklch(0.72 0.19 165)" fill="url(#fillSpend)" strokeWidth={2} />

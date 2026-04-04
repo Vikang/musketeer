@@ -1,5 +1,4 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts"
 import { DollarSign, TrendingUp, ShieldCheck, Calculator, AlertTriangle, Scale } from "lucide-react"
 
@@ -172,13 +171,13 @@ export function ROIModeler() {
                     outerRadius={100}
                     paddingAngle={3}
                     dataKey="value"
-                    label={({ name, percent }: { name: string; percent: number }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    label={({ name, percent }: { name?: string; percent?: number }) => `${name ?? ""} ${((percent ?? 0) * 100).toFixed(0)}%`}
                   >
                     {breakdownData.map((entry) => (
                       <Cell key={entry.name} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(value: number) => formatCurrency(value)} contentStyle={{ background: "oklch(0.16 0.005 270)", border: "1px solid oklch(0.25 0 0)", borderRadius: "8px", fontSize: "12px" }} />
+                  <Tooltip formatter={(value: unknown) => formatCurrency(Number(value))} contentStyle={{ background: "oklch(0.16 0.005 270)", border: "1px solid oklch(0.25 0 0)", borderRadius: "8px", fontSize: "12px" }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -197,7 +196,7 @@ export function ROIModeler() {
                   <CartesianGrid strokeDasharray="3 3" stroke="oklch(0.25 0 0)" />
                   <XAxis dataKey="quarter" stroke="oklch(0.45 0 0)" fontSize={12} />
                   <YAxis stroke="oklch(0.45 0 0)" fontSize={12} tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`} />
-                  <Tooltip contentStyle={{ background: "oklch(0.16 0.005 270)", border: "1px solid oklch(0.25 0 0)", borderRadius: "8px", fontSize: "12px" }} formatter={(value: number) => formatCurrency(value)} />
+                  <Tooltip contentStyle={{ background: "oklch(0.16 0.005 270)", border: "1px solid oklch(0.25 0 0)", borderRadius: "8px", fontSize: "12px" }} formatter={(value: unknown) => formatCurrency(Number(value))} />
                   <Bar dataKey="Credential Breach" stackId="a" fill="oklch(0.6 0.22 25)" />
                   <Bar dataKey="Fraud Prevented" stackId="a" fill="oklch(0.75 0.15 85)" />
                   <Bar dataKey="Legal Costs" stackId="a" fill="oklch(0.72 0.19 165)" />

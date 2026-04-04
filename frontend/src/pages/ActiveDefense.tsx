@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { useToast } from "@/components/ui/toast"
-import { ShieldAlert, ShieldCheck, Shield, AlertTriangle, Lock, Unlock, Zap } from "lucide-react"
+import { ShieldAlert, ShieldCheck, Shield, Lock, Unlock, Zap } from "lucide-react"
 
 interface DefenseRule {
   id: string

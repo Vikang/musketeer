@@ -1,9 +1,8 @@
 import { useState } from "react"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { X, ExternalLink, AlertTriangle, Globe, Server, Lock, Code, Eye, Shield } from "lucide-react"
+import { X, AlertTriangle, Globe, Server, Lock, Code, Eye, Shield } from "lucide-react"
 
 interface PhishingLog {
   id: string

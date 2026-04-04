@@ -100,6 +100,58 @@ export const securityLogs: SecurityLog[] = [
   { id: "s10", timestamp: "2026-04-04 14:10:50", domain: "stripe.com", action: "SCAN", endpoint: "/radar/dns/summary", radarStatus: "legit", trustScore: 99, detail: "PCI DSS Level 1 compliant domain. Ranked #312. Full DNSSEC. BGP stable. Industry: Financial Services." },
 ]
 
+export interface NotificationChannel {
+  id: string
+  type: "gmail" | "slack"
+  label: string
+  enabled: boolean
+  config: Record<string, string>
+}
+
+export interface NotificationPreference {
+  id: string
+  event: string
+  description: string
+  gmail: boolean
+  slack: boolean
+}
+
+export interface NotificationLogEntry {
+  id: string
+  timestamp: string
+  channel: "gmail" | "slack"
+  event: string
+  summary: string
+  status: "sent" | "failed" | "pending"
+}
+
+export const notificationChannels: NotificationChannel[] = [
+  { id: "ch1", type: "gmail", label: "Gmail", enabled: true, config: { email: "victoria.k@gmail.com" } },
+  { id: "ch2", type: "slack", label: "Slack", enabled: false, config: { channel: "#shieldpay-alerts", webhookUrl: "" } },
+]
+
+export const notificationPreferences: NotificationPreference[] = [
+  { id: "np1", event: "Transaction Blocked", description: "When a transaction is blocked due to a low trust score", gmail: true, slack: true },
+  { id: "np2", event: "Vendor Flagged", description: "When a vendor is flagged as suspicious and requires manual review", gmail: true, slack: true },
+  { id: "np3", event: "Trust Score Drop", description: "When a whitelisted vendor's trust score drops below threshold", gmail: true, slack: false },
+  { id: "np4", event: "New Vendor Detected", description: "When a transaction from a previously unseen vendor is detected", gmail: false, slack: true },
+  { id: "np5", event: "Weekly Security Digest", description: "Summary of all security events, blocked threats, and trust score changes", gmail: true, slack: false },
+  { id: "np6", event: "BGP/DNS Anomaly", description: "When Cloudflare Radar detects BGP hijack or DNS anomaly on a vendor's domain", gmail: true, slack: true },
+]
+
+export const notificationHistory: NotificationLogEntry[] = [
+  { id: "nl1", timestamp: "2026-04-04 14:32:10", channel: "gmail", event: "Transaction Blocked", summary: "Blocked $299.00 transaction to sketchy-deals.xyz (Trust Score: 8)", status: "sent" },
+  { id: "nl2", timestamp: "2026-04-04 14:32:10", channel: "slack", event: "Transaction Blocked", summary: "Blocked $299.00 transaction to sketchy-deals.xyz (Trust Score: 8)", status: "sent" },
+  { id: "nl3", timestamp: "2026-04-04 14:28:15", channel: "gmail", event: "Transaction Blocked", summary: "Blocked $199.99 phishing attempt from amaz0n-deals.net (Trust Score: 3)", status: "sent" },
+  { id: "nl4", timestamp: "2026-04-04 14:25:50", channel: "slack", event: "Vendor Flagged", summary: "newvendor-pro.io flagged as suspicious — Trust Score: 54, requires manual review", status: "sent" },
+  { id: "nl5", timestamp: "2026-04-04 14:20:08", channel: "gmail", event: "Transaction Blocked", summary: "Blocked $500.00 crypto scam from cr1pto-swap.ru (Trust Score: 2)", status: "sent" },
+  { id: "nl6", timestamp: "2026-04-04 14:20:08", channel: "slack", event: "Transaction Blocked", summary: "Blocked $500.00 crypto scam from cr1pto-swap.ru (Trust Score: 2)", status: "failed" },
+  { id: "nl7", timestamp: "2026-04-03 09:00:00", channel: "gmail", event: "Weekly Security Digest", summary: "Weekly report: 3 threats blocked, $998.99 in fraud prevented, avg trust score: 72", status: "sent" },
+  { id: "nl8", timestamp: "2026-04-02 16:45:22", channel: "gmail", event: "Trust Score Drop", summary: "newvendor-pro.io trust score dropped from 68 to 54 — now below caution threshold", status: "sent" },
+  { id: "nl9", timestamp: "2026-04-02 11:30:00", channel: "slack", event: "New Vendor Detected", summary: "First transaction detected from newvendor-pro.io — $149.00 for SaaS subscription", status: "sent" },
+  { id: "nl10", timestamp: "2026-04-01 08:15:33", channel: "gmail", event: "BGP/DNS Anomaly", summary: "Cloudflare Radar detected DNS anomaly on cr1pto-swap.ru — domain added to blocklist", status: "sent" },
+]
+
 export const fraudStats: FraudStat[] = [
   { label: "Phishing URLs Blocked", value: 1247, change: 23 },
   { label: "Fraudulent Domains Detected", value: 89, change: 12 },
